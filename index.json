@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "GNF Extensions",
+  "plugins": [
+    {
+      "id": "gg.gamesnotfound.example-catalogue",
+      "name": "Example catalogue",
+      "version": "1.0.0",
+      "sdkVersion": 2,
+      "description": "Signed example provider. Adds one demo game to a custom catalogue, with a settings toggle.",
+      "author": "GNF contributors",
+      "homepage": "https://github.com/kidseib/gnf-extensions",
+      "permissions": ["library:import:custom", "ui:settings-panel"],
+      "minHydraVersion": "1.0.0-beta.1",
+      "downloadUrl": "https://raw.githubusercontent.com/kidseib/gnf-extensions/main/plugins/gnf-example-catalogue-1.0.0.gnfplugin",
+      "sha256": "2149e2b7646d78b3ff7af9d0580210cfa5edc919c71aa3faafb06ef99e17c995",
+      "changelog": "Initial signed release for GNF Launcher 1.0.0-beta.1."
+    }
+  ]
+}

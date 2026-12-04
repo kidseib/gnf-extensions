@@ -29,11 +29,13 @@ for GNF Launcher `1.0.0-beta.2` and later are listed in
 | `gg.gamesnotfound.gog` — GOG                             | 0.1.0   | 3   | `credentials:own`, `library:import:custom`, `network:https:galaxy-library.gog.com`, `network:https:api.gog.com`                     | 1.0.0-beta.2     |
 
 The signed example imports one demo game into a custom catalogue. The signed
-itch.io provider imports your owned games and detects Butler installs. The
-signed RecompLauncher package imports installed recompilations; the signed GOG
+itch.io package is the only published provider with install and launch actions;
+it imports your owned games and detects Butler installs. The signed
+RecompLauncher package imports installed recompilations, and the signed GOG
 package browses the owned catalogue from a saved GOG session and imports it.
-Installation jobs and provider-owned launches are not part of these signed
-packages.
+GOG/RecompLauncher provider-owned launches and GOG installation jobs are not in
+these signed versions; the staged sources add detection and launch for the next
+signing run.
 
 ### Staged provider sources (not published)
 

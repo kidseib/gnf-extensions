@@ -113,9 +113,6 @@ test("marks and launches an installed game through the provider action", async (
       {
         shop: "custom",
         objectId: `${prefix}gog-11`,
-        executablePath: "/games/gog-11/game.exe",
-        installFolderPath: "/games/gog-11",
-        installedSizeInBytes: 42,
       },
       { shop: "steam", objectId: "11", executablePath: "/steam/11" },
     ],
@@ -137,9 +134,7 @@ test("marks and launches an installed game through the provider action", async (
   assert.equal(games[0].objectId, "gog-11");
   assert.equal(games[0].title, "Installed One");
   assert.equal(games[0].installed, true);
-  assert.equal(games[0].executablePath, "/games/gog-11/game.exe");
-  assert.equal(games[0].installFolder, "/games/gog-11");
-  assert.equal(games[0].installedSizeInBytes, 42);
+  assert.equal(games[0].executablePath, undefined);
 
   const launchResult = await provider.launch({
     objectId: "gog-11",

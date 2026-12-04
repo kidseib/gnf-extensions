@@ -192,4 +192,5 @@ test("declares one catalogue-capable provider that can launch", () => {
   assert.equal(manifest.providers.length, 1);
   assert.equal(manifest.providers[0].catalogue, true);
   assert.deepEqual(manifest.providers[0].actions, ["launch"]);
+  assert.equal(manifest.providers[0].legacyObjectIdPrefix, "recomplauncher-");
 });

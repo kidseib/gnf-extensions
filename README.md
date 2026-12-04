@@ -54,3 +54,29 @@ small, complete reference for packaging and signing a GNF provider.
 GNF uses its own semantic version line. Compatibility bounds in `index.json`
 are GNF versions (`1.0.0-beta.1` or later); do not copy Hydra `4.x` bounds into
 this repository.
+
+## Managed provider sources
+
+[`source/itch-provider`](source/itch-provider) and
+[`source/recomplauncher-provider`](source/recomplauncher-provider) build
+independently. They use the same package IDs as the launcher's upgrade seeds.
+A signed update replaces the seed in place, preserving the enabled state and
+library identities. RecompLauncher uses the launcher’s narrow
+`integration:recomplauncher` bridge for the user-selected data folder. itch.io
+uses `integration:itch` for the official Butler connection.
+
+Build each archive with the official private key and a launcher checkout that
+includes the corresponding bridge. The output directory must exist.
+
+```bash
+export GNF_PLUGIN_PRIVATE_KEY=/secure/key.pem
+./scripts/package-provider.sh itch-provider /path/to/launcher /path/to/output
+./scripts/package-provider.sh recomplauncher-provider /path/to/launcher /path/to/output
+```
+
+Before adding a RecompLauncher entry to the live index, verify that released
+clients can parse its permission or publish a separate compatible index.
+Older launcher versions can reject an index containing an unknown permission.
+Use the first compatible launcher release as the minimum version for each
+package. The two packages are staged as source here pending publisher signing
+and launcher compatibility checks.

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "org.hydra.itch",
+  "name": "itch.io library",
+  "version": "1.0.1",
+  "sdkVersion": 2,
+  "description": "Imports your owned itch.io games, detects Butler installs and keeps them refreshed. Uses GNF’s official Butler bridge and your own itch.io API key.",
+  "author": "GNF Launcher",
+  "homepage": "https://github.com/kidseib/hydra-more-integrations",
+  "entry": "index.js",
+  "permissions": [
+    "library:import:itch",
+    "provider:launch:itch",
+    "provider:install:itch",
+    "background:refresh",
+    "credentials:own",
+    "integration:itch"
+  ],
+  "providers": [
+    {
+      "id": "org.hydra.itch.provider",
+      "name": "itch.io",
+      "shop": "itch",
+      "actions": ["launch", "install"],
+      "refreshIntervalMinutes": 360
+    }
+  ]
+}

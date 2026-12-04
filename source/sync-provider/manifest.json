@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "id": "gg.gamesnotfound.sync",
+  "name": "GNF Sync",
+  "version": "1.0.0",
+  "sdkVersion": 4,
+  "description": "Account-optional save snapshots in a folder you already sync with Syncthing, a cloud client, a NAS or a shared drive. Pulls before launch, backs up after exit and never replaces a save without a safety snapshot.",
+  "author": "GNF Launcher",
+  "homepage": "https://github.com/kidseib/gnf-extensions",
+  "entry": "index.js",
+  "permissions": ["saves:manage", "saves:hooks", "ui:settings-panel"],
+  "settings": [
+    {
+      "key": "enabled",
+      "label": "Enable GNF Sync",
+      "description": "GNF Sync stays off after installation until you turn it on here.",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "autoBackup",
+      "label": "Back up after playing",
+      "description": "Create a snapshot when a game exits.",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "pullBeforeLaunch",
+      "label": "Pull newer saves before launch",
+      "description": "Restore the newest snapshot from another machine before the game starts.",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "conflictPolicy",
+      "label": "When local and remote saves differ",
+      "type": "select",
+      "default": "ask",
+      "options": [
+        { "value": "ask", "label": "Keep local and show the conflict" },
+        { "value": "pull", "label": "Pull the newer remote snapshot" },
+        { "value": "keep-local", "label": "Keep local and back it up first" }
+      ]
+    },
+    {
+      "key": "snapshotsToKeep",
+      "label": "Snapshots to keep per game",
+      "type": "select",
+      "default": "20",
+      "options": [
+        { "value": "10", "label": "10" },
+        { "value": "20", "label": "20" },
+        { "value": "50", "label": "50" },
+        { "value": "100", "label": "100" }
+      ]
+    }
+  ],
+  "saveProvider": {
+    "id": "gg.gamesnotfound.sync.provider",
+    "name": "GNF Sync",
+    "backend": "folder",
+    "hooks": ["pre-launch-pull", "post-exit-backup"],
+    "perGameSettings": [
+      {
+        "key": "enabled",
+        "label": "Sync this game",
+        "description": "Include this game in GNF Sync snapshots.",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "pullBeforeLaunch",
+        "label": "Pull before launch",
+        "description": "Restore a newer snapshot from another machine before this game starts.",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "conflictPolicy",
+        "label": "Conflict policy",
+        "type": "select",
+        "default": "ask",
+        "options": [
+          { "value": "ask", "label": "Keep local and show the conflict" },
+          { "value": "pull", "label": "Pull the newer remote snapshot" },
+          { "value": "keep-local", "label": "Keep local and back it up first" }
+        ]
+      }
+    ]
+  }
+}

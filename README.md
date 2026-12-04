@@ -46,10 +46,16 @@ for the next signing run; they are **not installable from either index** yet.
 | -------------------------------- | ---------------- | ---------------------------------------------------------------------------- |
 | `source/recomplauncher-provider` | 1.0.2            | Public catalogue browse, provider launch, `network:https:recomplauncher.com` |
 | `source/gog-provider`            | 0.2.0            | Installed-copy detection, `library:read`, provider launch                    |
+| `source/sync-provider`           | 1.0.0            | SDK 4 GNF Sync save provider: `saves:manage`, `saves:hooks`, per-game settings |
 
 Publishing a staged source requires the publisher private key, a fresh
 `.gnfplugin` archive, signature and matching `sha256`/version in the beta.2
 index. Do not point an index at an unsigned or mismatched package.
+
+`source/sync-provider` targets launchers with plugin SDK 4 (Beta.7) and must
+not be published before that launcher ships. It is not part of the beta.2
+index, and installing it does not enable synchronization; the user opts in
+from the plugin settings panel.
 
 Every published archive's SHA-256 above is recorded in its index entry and was
 checked against the file. Signatures use the publisher key in

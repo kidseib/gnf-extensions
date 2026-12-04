@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# != 3 || ( $1 != itch-provider && $1 != recomplauncher-provider && $1 != gog-provider ) ]]; then
-  echo 'Usage: package-provider.sh {itch-provider|recomplauncher-provider|gog-provider} /path/to/launcher /path/to/output-directory' >&2
+if [[ $# != 3 || ( $1 != itch-provider && $1 != recomplauncher-provider && $1 != gog-provider && $1 != sync-provider ) ]]; then
+  echo 'Usage: package-provider.sh {itch-provider|recomplauncher-provider|gog-provider|sync-provider} /path/to/launcher /path/to/output-directory' >&2
   exit 2
 fi
 

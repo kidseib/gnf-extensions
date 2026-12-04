@@ -62,6 +62,7 @@ test("imports installed games in library mode without fetching the catalogue", a
   assert.equal(games.length, 1);
   assert.equal(games[0].objectId, "recomplauncher-zelda64recomp");
   assert.equal(games[0].installed, true);
+  assert.equal(games[0].legacyObjectId, "recomplauncher-zelda64recomp");
   assert.equal(games[0].executablePath, "/games/z64/zelda64recomp");
   assert.equal(fetches.length, 0);
 });
@@ -109,6 +110,7 @@ test("marks catalogue projects installed without inventing entries", async () =>
   assert.equal(games.length, 2);
   assert.equal(games[0].objectId, "recomplauncher-zelda64recomp");
   assert.equal(games[0].installed, true);
+  assert.equal(games[0].legacyObjectId, "recomplauncher-zelda64recomp");
   assert.equal(games[0].executablePath, "/games/z64/zelda64recomp");
   assert.equal(
     games[0].iconUrl,

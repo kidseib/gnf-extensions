@@ -2,6 +2,9 @@
 
 const LIBRARY_ORIGIN = "https://galaxy-library.gog.com";
 const PRODUCTS_ORIGIN = "https://api.gog.com";
+const PLUGIN_ID = "gg.gamesnotfound.gog";
+const PROVIDER_ID = "gg.gamesnotfound.gog.library";
+const OBJECT_PREFIX = `${PLUGIN_ID}_${PROVIDER_ID}_`;
 const METADATA_CONCURRENCY = 6;
 const MAX_PAGES = 200;
 const MAX_PRODUCTS = 20_000;
@@ -135,8 +138,53 @@ async function getProduct(id) {
   return game;
 }
 
+async function installedGames() {
+  let library;
+  try {
+    library = await hydra.library.list();
+  } catch {
+    return new Map();
+  }
+  if (!Array.isArray(library)) return new Map();
+  const installed = new Map();
+  for (const game of library) {
+    if (game?.shop !== "custom" || typeof game.objectId !== "string") {
+      continue;
+    }
+    if (!game.objectId.startsWith(OBJECT_PREFIX)) continue;
+    const objectId = game.objectId.slice(OBJECT_PREFIX.length);
+    installed.set(objectId, game);
+  }
+  return installed;
+}
+
+function installationFields(installed) {
+  if (!installed) return {};
+  const executablePath =
+    typeof installed.executablePath === "string" &&
+    installed.executablePath.length > 0
+      ? installed.executablePath
+      : null;
+  return {
+    installed: true,
+    executablePath,
+    installFolder:
+      typeof installed.installFolderPath === "string" &&
+      installed.installFolderPath.length > 0
+        ? installed.installFolderPath
+        : null,
+    installedSizeInBytes:
+      typeof installed.installedSizeInBytes === "number" &&
+      Number.isFinite(installed.installedSizeInBytes) &&
+      installed.installedSizeInBytes >= 0
+        ? installed.installedSizeInBytes
+        : null,
+  };
+}
+
 async function enumerate() {
   const ids = await ownedProductIds(await readSession());
+  const installed = await installedGames();
   const games = [];
   let skipped = 0;
   await hydra.provider.reportProgress({
@@ -148,8 +196,12 @@ async function enumerate() {
     const batch = ids.slice(offset, offset + METADATA_CONCURRENCY);
     const products = await Promise.all(batch.map(getProduct));
     for (const product of products) {
-      if (product) games.push(product);
-      else skipped += 1;
+      if (product) {
+        games.push({
+          ...product,
+          ...installationFields(installed.get(product.objectId)),
+        });
+      } else skipped += 1;
     }
     await hydra.provider.reportProgress({
       phase: "metadata",
@@ -160,4 +212,20 @@ async function enumerate() {
   return { games, skipped };
 }
 
-hydra.registerProvider({ id: "gg.gamesnotfound.gog.library", enumerate });
+async function launch(context) {
+  const executablePath = context?.executablePath;
+  if (typeof executablePath !== "string" || executablePath.length === 0) {
+    return {
+      kind: "message",
+      message:
+        "This GOG game is installed but has no launch executable. Link one from the game options.",
+    };
+  }
+  return { kind: "launch", executablePath };
+}
+
+hydra.registerProvider({
+  id: PROVIDER_ID,
+  enumerate,
+  launch,
+});

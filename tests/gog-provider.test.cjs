@@ -18,6 +18,7 @@ function load({
     access_token: "fixture-token-for-account",
   }),
   request,
+  library = [],
 }) {
   let provider;
   const progress = [];
@@ -39,6 +40,9 @@ function load({
       provider: {
         reportProgress: async (event) =>
           progress.push(JSON.parse(JSON.stringify(event))),
+      },
+      library: {
+        list: async () => library,
       },
     },
   });
@@ -100,6 +104,51 @@ test("lists multiple pages of unique GOG games, without importing linked stores"
     processed: 2,
     total: 2,
   });
+});
+
+test("marks and launches an installed game through the provider action", async () => {
+  const prefix = "gg.gamesnotfound.gog_gg.gamesnotfound.gog.library_";
+  const { provider } = load({
+    library: [
+      {
+        shop: "custom",
+        objectId: `${prefix}gog-11`,
+        executablePath: "/games/gog-11/game.exe",
+        installFolderPath: "/games/gog-11",
+        installedSizeInBytes: 42,
+      },
+      { shop: "steam", objectId: "11", executablePath: "/steam/11" },
+    ],
+    async request(url) {
+      if (url.hostname === "galaxy-library.gog.com") {
+        return {
+          status: 200,
+          payload: { items: [{ platform_id: "gog", external_id: "11" }] },
+        };
+      }
+      return {
+        status: 200,
+        payload: { id: 11, title: "Installed One" },
+      };
+    },
+  });
+
+  const { games } = await provider.enumerate();
+  assert.equal(games[0].objectId, "gog-11");
+  assert.equal(games[0].title, "Installed One");
+  assert.equal(games[0].installed, true);
+  assert.equal(games[0].executablePath, "/games/gog-11/game.exe");
+  assert.equal(games[0].installFolder, "/games/gog-11");
+  assert.equal(games[0].installedSizeInBytes, 42);
+
+  const launchResult = await provider.launch({
+    objectId: "gog-11",
+    executablePath: "/games/gog-11/game.exe",
+  });
+  assert.equal(launchResult.kind, "launch");
+  assert.equal(launchResult.executablePath, "/games/gog-11/game.exe");
+  const missing = await provider.launch({ objectId: "gog-12" });
+  assert.equal(missing.kind, "message");
 });
 
 test("rejects expired credentials before making any product requests", async () => {

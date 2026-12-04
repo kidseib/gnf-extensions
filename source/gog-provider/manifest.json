@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "gg.gamesnotfound.gog",
+  "name": "GOG",
+  "version": "0.1.0",
+  "sdkVersion": 3,
+  "description": "Browse your owned GOG games and import them into the GNF library, including games you have yet to install.",
+  "author": "GNF Launcher",
+  "homepage": "https://github.com/kidseib/gnf-extensions",
+  "entry": "index.js",
+  "permissions": [
+    "credentials:own",
+    "library:import:custom",
+    "network:https:galaxy-library.gog.com",
+    "network:https:api.gog.com"
+  ],
+  "providers": [
+    {
+      "id": "gg.gamesnotfound.gog.library",
+      "name": "GOG",
+      "shop": "custom",
+      "catalogue": true,
+      "credential": {
+        "key": "gog-session",
+        "label": "GOG account session",
+        "help": "Enter your authorized GOG session JSON with access_token and user_id. Renew it in your GOG client when access expires."
+      }
+    }
+  ]
+}

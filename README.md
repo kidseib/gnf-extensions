@@ -14,9 +14,9 @@ https://raw.githubusercontent.com/kidseib/gnf-extensions/main/index.json
 
 ## Packages
 
-| Package | Version | SDK | Permissions |
-| --- | --- | --- | --- |
-| `gg.gamesnotfound.example-catalogue` — Example catalogue | 1.0.0 | 2 | `library:import:custom`, `ui:settings-panel` |
+| Package                                                  | Version | SDK | Permissions                                  |
+| -------------------------------------------------------- | ------- | --- | -------------------------------------------- |
+| `gg.gamesnotfound.example-catalogue` — Example catalogue | 1.0.0   | 2   | `library:import:custom`, `ui:settings-panel` |
 
 The example provider imports one demo game into a custom catalogue. It is a
 small, complete reference for packaging and signing a GNF provider.
@@ -80,3 +80,31 @@ Older launcher versions can reject an index containing an unknown permission.
 Use the first compatible launcher release as the minimum version for each
 package. The two packages are staged as source here pending publisher signing
 and launcher compatibility checks.
+
+## GOG account catalogue preview
+
+`source/gog-provider` is an independent SDK 3 package. It reads the signed-in
+account's paginated Galaxy library, keeps GOG releases, and fetches product
+metadata from GOG. Browse the results in Integrations or import owned titles
+into the GNF library even when the title has no local installation.
+
+For private QA, use a current GOG session from a client you have already
+authorized. Enter minimal JSON containing the active `access_token` and
+`user_id` into the GOG integration. Keep the session local. An expired session
+must be renewed in that client. This preview does not implement device login
+or automatic token renewal.
+
+The package contains no downloader or installer. A user who already has local
+game files can assign the executable using the launcher's game options after
+import. Live account verification and the gogdl installation path are separate
+acceptance gates. See [Heroic's GOG store manager](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/tree/main/src/backend/storeManagers/gog)
+and [heroic-gogdl](https://github.com/Heroic-Games-Launcher/heroic-gogdl) for the
+reference behavior. The plugin implementation is independent.
+
+```bash
+node --test tests/gog-provider.test.cjs
+GNF_PLUGIN_PRIVATE_KEY=/secure/key.pem ./scripts/package-provider.sh gog-provider /path/to/launcher /path/to/output
+```
+
+Stage the signed GOG archive in an SDK 3 index after live testing. Legacy clients
+can reject a whole index when it contains an unsupported SDK version.

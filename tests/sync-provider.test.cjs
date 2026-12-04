@@ -188,6 +188,19 @@ test("skips the backup when automatic backup is off", async () => {
   );
 });
 
+test("a game stays opt-in until it is enabled per game", async () => {
+  const { provider, calls } = load({ settings: { enabled: true } });
+  const result = await provider.hooks["post-exit-backup"]({
+    shop: "steam",
+    objectId: "1",
+  });
+  assert.equal(result.action, "disabled");
+  assert.equal(
+    calls.filter((call) => call.method === "createBackup").length,
+    0
+  );
+});
+
 test("rejects an invalid game context", async () => {
   const { provider } = load({ settings: { enabled: true } });
   const result = await provider.hooks["post-exit-backup"]({ shop: "custom" });

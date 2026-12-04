@@ -59,7 +59,7 @@ const readGameSettings = async (game) => {
 const resolvePolicy = (global, perGame) => ({
   enabled:
     booleanValue(global.enabled, DEFAULTS.enabled) &&
-    booleanValue(perGame.enabled, true),
+    booleanValue(perGame.enabled, false),
   autoBackup: booleanValue(global.autoBackup, DEFAULTS.autoBackup),
   pullBeforeLaunch:
     booleanValue(perGame.pullBeforeLaunch, false) ||

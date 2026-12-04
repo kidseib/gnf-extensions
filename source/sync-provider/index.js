@@ -93,8 +93,11 @@ const pruneSnapshots = async (game, keep) => {
   const newestFirst = [...backups].sort(
     (left, right) => backupTimestamp(right) - backupTimestamp(left)
   );
+  // Safety copies made before a restore are the recovery path; never prune
+  // them automatically.
+  const prunable = newestFirst.filter((backup) => backup?.safety !== true);
   let deleted = 0;
-  for (const backup of newestFirst.slice(keep)) {
+  for (const backup of prunable.slice(keep)) {
     const id = backup && (backup.id ?? backup.backupId);
     if (typeof id !== "string" || id.length === 0) continue;
     try {
@@ -127,6 +130,15 @@ const preLaunchPull = async (context) => {
   const newer = overview.newerBackup;
   if (!newer || typeof newer.id !== "string") {
     return { ok: true, action: "up-to-date" };
+  }
+
+  if (overview.localChangedSinceBackup === true) {
+    // Local progress is newer than the last snapshot. Never replace it
+    // automatically, even when the policy says pull.
+    if (policy.conflictPolicy === "keep-local") {
+      await hydra.saves.createBackup(game, SAFETY_LABEL);
+    }
+    return { ok: true, action: "local-changed", backupId: newer.id };
   }
 
   if (policy.conflictPolicy === "ask") {

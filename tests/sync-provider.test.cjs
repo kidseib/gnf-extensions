@@ -125,6 +125,20 @@ test("keeps local saves and reports a conflict under the ask policy", async () =
   );
 });
 
+test("never pulls over local progress that is not in a snapshot", async () => {
+  const { provider, calls } = load({
+    settings: { enabled: true, pullBeforeLaunch: true, conflictPolicy: "pull" },
+    gameSettings: { enabled: true },
+    overview: { newerBackup: { id: "remote-1" }, localChangedSinceBackup: true },
+  });
+  const result = await provider.hooks["pre-launch-pull"](GAME);
+  assert.equal(result.action, "local-changed");
+  assert.equal(
+    calls.filter((call) => call.method === "restoreBackup").length,
+    0,
+  );
+});
+
 test("backs up local saves before pulling a newer snapshot", async () => {
   const { provider, calls } = load({
     settings: { enabled: true, pullBeforeLaunch: true, conflictPolicy: "pull" },
@@ -143,6 +157,7 @@ test("backs up after exit and prunes old snapshots", async () => {
   const backups = [1, 2, 3, 4, 5].map((day) => ({
     id: `old-${day}`,
     createdAt: new Date(2025, 0, day).toISOString(),
+    ...(day === 1 ? { safety: true } : {}),
   }));
   const { provider, calls } = load({
     settings: { enabled: true, snapshotsToKeep: "3" },
@@ -156,7 +171,8 @@ test("backs up after exit and prunes old snapshots", async () => {
     1,
   );
   const deleted = calls.filter((call) => call.method === "deleteBackup");
-  assert.equal(deleted.length, 3);
+  assert.equal(deleted.length, 2);
+  assert.ok(!deleted.some((call) => call.backupId === "old-1"));
 });
 
 test("skips the backup when automatic backup is off", async () => {

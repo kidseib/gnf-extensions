@@ -17,19 +17,41 @@ https://raw.githubusercontent.com/kidseib/gnf-extensions/main/index.json
 The stable `index.json` keeps the beta.1-safe example. Signed provider packages
 for GNF Launcher `1.0.0-beta.2` and later are listed in
 [`index-beta.2.json`](index-beta.2.json); add it under
-**Settings → Plugins → Trusted repositories** while beta.2 rolls out.
+**Settings → Plugins → Trusted repositories** on the current beta line.
 
-| Package                                                  | Version | SDK | Permissions                                                                                                                                               | Minimum launcher    |
-| -------------------------------------------------------- | ------- | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| `gg.gamesnotfound.example-catalogue` — Example catalogue | 1.0.0   | 2   | `library:import:custom`, `ui:settings-panel`                                                                                                              | 1.0.0-beta.1        |
-| `org.hydra.itch` — itch.io library                       | 1.0.1   | 2   | `library:import:itch`, `provider:launch:itch`, `provider:install:itch`, `background:refresh`, `credentials:own`, `integration:itch`                       | 1.0.0-beta.2        |
-| `gg.gamesnotfound.recomplauncher` — RecompLauncher       | 1.0.2   | 3   | `library:import:custom`, `provider:launch:custom`, `integration:recomplauncher`, `network:https:recomplauncher.com`                                       | 1.0.0-beta.3 staged |
-| `gg.gamesnotfound.gog` — GOG                             | 0.2.0   | 3   | `credentials:own`, `library:import:custom`, `library:read`, `provider:launch:custom`, `network:https:galaxy-library.gog.com`, `network:https:api.gog.com` | 1.0.0-beta.3 staged |
+### Published packages
 
-The example provider imports one demo game into a custom catalogue. The itch.io
-provider imports your owned games and detects Butler installs. RecompLauncher
-imports installed recompilations in library mode, reads the public project
-catalogue in browse mode and launches linked executables under one provider
-The GOG package browses your owned catalogue from a saved GOG session, marks
-installed copies from the Hydra library and launches their executables;
-installation jobs are still not part of this package.
+| Package                                                  | Version | SDK | Permissions                                                                                                                         | Minimum launcher |
+| -------------------------------------------------------- | ------- | --- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `gg.gamesnotfound.example-catalogue` — Example catalogue | 1.0.0   | 2   | `library:import:custom`, `ui:settings-panel`                                                                                        | 1.0.0-beta.1     |
+| `org.hydra.itch` — itch.io library                       | 1.0.1   | 2   | `library:import:itch`, `provider:launch:itch`, `provider:install:itch`, `background:refresh`, `credentials:own`, `integration:itch` | 1.0.0-beta.2     |
+| `gg.gamesnotfound.recomplauncher` — RecompLauncher       | 1.0.1   | 2   | `library:import:custom`, `integration:recomplauncher`                                                                               | 1.0.0-beta.2     |
+| `gg.gamesnotfound.gog` — GOG                             | 0.1.0   | 3   | `credentials:own`, `library:import:custom`, `network:https:galaxy-library.gog.com`, `network:https:api.gog.com`                     | 1.0.0-beta.2     |
+
+The signed example imports one demo game into a custom catalogue. The signed
+itch.io provider imports your owned games and detects Butler installs. The
+signed RecompLauncher package imports installed recompilations; the signed GOG
+package browses the owned catalogue from a saved GOG session and imports it.
+Installation jobs and provider-owned launches are not part of these signed
+packages.
+
+### Staged provider sources (not published)
+
+These manifests and sources are newer than the signed packages. They are kept
+for the next signing run; they are **not installable from either index** yet.
+
+| Source                           | Manifest version | Intended additions                                                           |
+| -------------------------------- | ---------------- | ---------------------------------------------------------------------------- |
+| `source/recomplauncher-provider` | 1.0.2            | Public catalogue browse, provider launch, `network:https:recomplauncher.com` |
+| `source/gog-provider`            | 0.2.0            | Installed-copy detection, `library:read`, provider launch                    |
+
+Publishing a staged source requires the publisher private key, a fresh
+`.gnfplugin` archive, signature and matching `sha256`/version in the beta.2
+index. Do not point an index at an unsigned or mismatched package.
+
+Every published archive's SHA-256 above is recorded in its index entry and was
+checked against the file. Signatures use the publisher key in
+`keys/gg.gamesnotfound.extensions.pem` with key id
+`gg.gamesnotfound.extensions`; the itch.io package still carries the old
+`hydra-more-integrations` homepage inside its immutable signed manifest, which
+redirects to `gnf-launcher`.

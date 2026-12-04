@@ -9,7 +9,7 @@
       "sdkVersion": 2,
       "description": "Imports your owned itch.io games, detects Butler installs and keeps them refreshed. Uses GNF’s official Butler bridge and your own itch.io API key.",
       "author": "GNF Launcher",
-      "homepage": "https://github.com/kidseib/hydra-more-integrations",
+      "homepage": "https://github.com/kidseib/gnf-launcher",
       "permissions": [
         "library:import:itch",
         "provider:launch:itch",
@@ -31,10 +31,7 @@
       "description": "Imports installed recompilations from the RecompLauncher data folder into your GNF library.",
       "author": "GNF Launcher",
       "homepage": "https://github.com/kidseib/gnf-extensions",
-      "permissions": [
-        "library:import:custom",
-        "integration:recomplauncher"
-      ],
+      "permissions": ["library:import:custom", "integration:recomplauncher"],
       "minHydraVersion": "1.0.0-beta.2",
       "downloadUrl": "https://raw.githubusercontent.com/kidseib/gnf-extensions/main/plugins/gnf-recomplauncher-provider-1.0.1.gnfplugin",
       "sha256": "1b8a6100482cce6aa0028432672aea2e7368e2c13c2fd0e45492c07e57526b69",

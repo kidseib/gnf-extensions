@@ -23,14 +23,13 @@ for GNF Launcher `1.0.0-beta.2` and later are listed in
 | ----------------------------------------------------------- | ------- | --- | ------------------------------------------------------------------------------- | ---------------- |
 | `gg.gamesnotfound.example-catalogue` — Example catalogue     | 1.0.0   | 2   | `library:import:custom`, `ui:settings-panel`                                     | 1.0.0-beta.1     |
 | `org.hydra.itch` — itch.io library                          | 1.0.1   | 2   | `library:import:itch`, `provider:launch:itch`, `provider:install:itch`, `background:refresh`, `credentials:own`, `integration:itch` | 1.0.0-beta.2 |
-| `gg.gamesnotfound.recomplauncher` — RecompLauncher          | 1.0.1   | 2   | `library:import:custom`, `integration:recomplauncher`                              | 1.0.0-beta.2     |
-| `gg.gamesnotfound.recomplauncher` — RecompLauncher catalogue  | 0.1.0   | 3   | `library:import:custom`, `library:read`, `network:https:recomplauncher.com`           | 1.0.0-beta.3 staged |
+| `gg.gamesnotfound.recomplauncher` — RecompLauncher          | 1.0.2   | 3   | `library:import:custom`, `provider:launch:custom`, `integration:recomplauncher`, `network:https:recomplauncher.com` | 1.0.0-beta.3 staged |
 | `gg.gamesnotfound.gog` — GOG                                  | 0.2.0   | 3   | `credentials:own`, `library:import:custom`, `library:read`, `provider:launch:custom`, `network:https:galaxy-library.gog.com`, `network:https:api.gog.com` | 1.0.0-beta.3 staged |
 
 The example provider imports one demo game into a custom catalogue. The itch.io
 provider imports your owned games and detects Butler installs. RecompLauncher
-imports installed recompilations from its data folder. The RecompLauncher
-catalogue package reads the public project catalogue without claiming installs.
+imports installed recompilations in library mode, reads the public project
+catalogue in browse mode and launches linked executables under one provider
 The GOG package browses your owned catalogue from a saved GOG session, marks
 installed copies from the Hydra library and launches their executables;
 installation jobs are still not part of this package.

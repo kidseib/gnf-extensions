@@ -52,6 +52,14 @@ Publishing a staged source requires the publisher private key, a fresh
 `.gnfplugin` archive, signature and matching `sha256`/version in the beta.2
 index. Do not point an index at an unsigned or mismatched package.
 
+The launcher repository owns the manual, artifact-only signing workflow
+`.github/workflows/package-provider.yml`. It reads `GNF_PLUGIN_PRIVATE_KEY` from
+repository secrets only when that secret exists, verifies it against
+`keys/gg.gamesnotfound.extensions.pem`, writes it to an ephemeral `0600` file,
+and removes it when the job ends. Without the secret it uploads only a clearly
+named `.unsigned.zip` staging artifact. Neither path publishes an index or a
+release.
+
 `source/sync-provider` targets launchers with plugin SDK 4 (Beta.7) and must
 not be published before that launcher ships. It is not part of the beta.2
 index, and installing it does not enable synchronization; the user opts in

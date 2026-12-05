@@ -17,14 +17,14 @@ the generated `signature.json` uses the requested key id.
 
 ## Current keys
 
-| Key id                        | Status   | Notes                                              |
-| ----------------------------- | -------- | -------------------------------------------------- |
-| `gg.gamesnotfound.extensions` | `legacy` | Original publisher key, retained for old packages  |
+| Key id                             | Status   | Notes                                                        |
+| ---------------------------------- | -------- | ------------------------------------------------------------ |
+| `gg.gamesnotfound.extensions`      | `legacy` | Original publisher key, retained for old packages            |
+| `gg.gamesnotfound.extensions.2026` | `active` | Beta.7 rotation key; signs new packages and provider updates |
 
-During the Beta.7 rotation, add the new public key as
-`keys/gg.gamesnotfound.extensions.2026.pem` and mark it `active` in the launcher
-key ring. Do not rename or delete the original key file: existing signed
-packages must keep verifying.
+Do not rename or delete the original key file: existing signed packages must
+keep verifying. The rotation key's SPKI SHA-256 fingerprint is
+`c956bd04702b70dbcc5b46f028b26ab2c22563c5e1d969085b6c4f7c251c202c`.
 
 ## Registering a rotation key
 

@@ -42,11 +42,11 @@ RecompLauncher, real install and update jobs for the next signing run.
 These manifests and sources are newer than the signed packages. They are kept
 for the next signing run; they are **not installable from either index** yet.
 
-| Source                           | Manifest version | Intended additions                                                           |
-| -------------------------------- | ---------------- | ---------------------------------------------------------------------------- |
+| Source                           | Manifest version | Intended additions                                                                                    |
+| -------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |
 | `source/recomplauncher-provider` | 1.0.3            | Public catalogue browse, provider launch/install/update through host-managed GitHub release downloads |
-| `source/gog-provider`            | 0.2.0            | Installed-copy detection, `library:read`, provider launch                    |
-| `source/sync-provider`           | 1.0.0            | SDK 4 GNF Sync save provider: `saves:manage`, `saves:hooks`, per-game settings |
+| `source/gog-provider`            | 0.2.0            | Installed-copy detection, `library:read`, provider launch                                             |
+| `source/sync-provider`           | 1.0.0            | SDK 4 GNF Sync save provider: `saves:manage`, `saves:hooks`, per-game settings                        |
 
 Publishing a staged source requires the publisher private key, a fresh
 `.gnfplugin` archive, signature and matching `sha256`/version in the beta.2
@@ -61,12 +61,11 @@ no unsigned package is presented as a release. It never publishes an index or a
 release.
 
 Beta.7 introduces an official publisher key ring. The original
-`gg.gamesnotfound.extensions` key remains as a legacy verification key while a
-new active key is generated, registered here as
-`keys/gg.gamesnotfound.extensions.2026.pem`, and configured in the launcher
-secret. Owner setup instructions are in the launcher repository at
-`docs/development/BETA7_PUBLISHER_SIGNING.md`. New packages must set
-`publisherKeyId` in their index entries.
+`gg.gamesnotfound.extensions` key remains as a legacy verification key. The new
+active key is registered here as `keys/gg.gamesnotfound.extensions.2026.pem`
+and in the launcher's embedded ring. Owner setup instructions are in the
+launcher repository at `docs/development/BETA7_PUBLISHER_SIGNING.md`. New
+packages must set `publisherKeyId` in their index entries.
 
 `source/sync-provider` targets launchers with plugin SDK 4 (Beta.7) and must
 not be published before that launcher ships. It is not part of the beta.2
@@ -74,8 +73,9 @@ index, and installing it does not enable synchronization; the user opts in
 from the plugin settings panel.
 
 Every published archive's SHA-256 above is recorded in its index entry and was
-checked against the file. Signatures use the publisher key in
+checked against the file. Published packages use the original publisher key in
 `keys/gg.gamesnotfound.extensions.pem` with key id
-`gg.gamesnotfound.extensions`; the itch.io package still carries the old
-`hydra-more-integrations` homepage inside its immutable signed manifest, which
-redirects to `gnf-launcher`.
+`gg.gamesnotfound.extensions`; new packages use the rotation key in
+`keys/gg.gamesnotfound.extensions.2026.pem`. The itch.io package still carries
+the old `hydra-more-integrations` homepage inside its immutable signed manifest,
+which redirects to `gnf-launcher`.

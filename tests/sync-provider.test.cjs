@@ -154,6 +154,8 @@ test("backs up local saves before pulling a newer snapshot", async () => {
   assert.equal(result.action, "pulled");
   const methods = calls.map((call) => call.method);
   assert.ok(methods.indexOf("createBackup") < methods.indexOf("restoreBackup"));
+  const safety = calls.find((call) => call.method === "createBackup");
+  assert.equal(safety.options.safety, true);
   const restore = calls.find((call) => call.method === "restoreBackup");
   assert.equal(restore.backupId, "remote-1");
 });

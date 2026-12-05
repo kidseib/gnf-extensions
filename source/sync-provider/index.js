@@ -136,7 +136,7 @@ const preLaunchPull = async (context) => {
     // Local progress is newer than the last snapshot. Never replace it
     // automatically, even when the policy says pull.
     if (policy.conflictPolicy === "keep-local") {
-      await hydra.saves.createBackup(game, SAFETY_LABEL);
+      await hydra.saves.createBackup(game, SAFETY_LABEL, { safety: true });
     }
     return { ok: true, action: "local-changed", backupId: newer.id };
   }
@@ -147,11 +147,11 @@ const preLaunchPull = async (context) => {
   if (policy.conflictPolicy === "keep-local") {
     // Preserve the local state first, then let the game keep its saves. The
     // conflict stays visible in the save panel for a manual decision.
-    await hydra.saves.createBackup(game, SAFETY_LABEL);
+    await hydra.saves.createBackup(game, SAFETY_LABEL, { safety: true });
     return { ok: true, action: "kept-local", backupId: newer.id };
   }
 
-  await hydra.saves.createBackup(game, SAFETY_LABEL);
+  await hydra.saves.createBackup(game, SAFETY_LABEL, { safety: true });
   await hydra.saves.restoreBackup(game, newer.id);
   return { ok: true, action: "pulled", backupId: newer.id };
 };

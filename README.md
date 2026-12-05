@@ -53,12 +53,20 @@ Publishing a staged source requires the publisher private key, a fresh
 index. Do not point an index at an unsigned or mismatched package.
 
 The launcher repository owns the manual, artifact-only signing workflow
-`.github/workflows/package-provider.yml`. It reads `GNF_PLUGIN_PRIVATE_KEY` from
-repository secrets only when that secret exists, verifies it against
-`keys/gg.gamesnotfound.extensions.pem`, writes it to an ephemeral `0600` file,
-and removes it when the job ends. Without the secret it uploads only a clearly
-named `.unsigned.zip` staging artifact. Neither path publishes an index or a
+`.github/workflows/package-provider.yml`. It takes a `publisher_key_id`, reads
+`GNF_PLUGIN_PRIVATE_KEY` from repository secrets, verifies it against
+`keys/<publisher-key-id>.pem`, writes it to an ephemeral `0600` file, and removes
+it when the job ends. It fails closed when the secret or public key is missing;
+no unsigned package is presented as a release. It never publishes an index or a
 release.
+
+Beta.7 introduces an official publisher key ring. The original
+`gg.gamesnotfound.extensions` key remains as a legacy verification key while a
+new active key is generated, registered here as
+`keys/gg.gamesnotfound.extensions.2026.pem`, and configured in the launcher
+secret. Owner setup instructions are in the launcher repository at
+`docs/development/BETA7_PUBLISHER_SIGNING.md`. New packages must set
+`publisherKeyId` in their index entries.
 
 `source/sync-provider` targets launchers with plugin SDK 4 (Beta.7) and must
 not be published before that launcher ships. It is not part of the beta.2

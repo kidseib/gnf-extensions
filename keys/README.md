@@ -13,7 +13,9 @@ keys/<key-id>.pem
 The signing workflow takes `publisher_key_id`, looks for
 `keys/<publisher-key-id>.pem`, and refuses to sign if the file is absent or if
 the GitHub Actions private-key secret does not match it. It also verifies that
-the generated `signature.json` uses the requested key id.
+the generated `signature.json` uses the requested key id. Only the key marked
+`active` in the launcher ring may sign; a `legacy` or `retired` key is
+verification-only.
 
 ## Current keys
 

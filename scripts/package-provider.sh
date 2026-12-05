@@ -9,6 +9,7 @@ fi
 : "${GNF_PLUGIN_PRIVATE_KEY:?Set GNF_PLUGIN_PRIVATE_KEY to the publisher key file}"
 root=$(cd "$(dirname "$0")/.." && pwd)
 launcher=$(cd "$2" && pwd)
+mkdir -p "$3"
 output=$(cd "$3" && pwd)
 key_id="${4:-gg.gamesnotfound.extensions}"
 key_file="$root/keys/$key_id.pem"

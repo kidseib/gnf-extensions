@@ -172,7 +172,9 @@ const postExitBackup = async (context) => {
     return { ok: true, action: "no-folder" };
   }
 
-  const backup = await hydra.saves.createBackup(game, AFTER_PLAY_LABEL);
+  const backup = await hydra.saves.createBackup(game, AFTER_PLAY_LABEL, {
+    allowWhileRunning: true,
+  });
   const pruned = await pruneSnapshots(game, policy.snapshotsToKeep).catch(
     () => 0
   );

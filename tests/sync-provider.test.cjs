@@ -34,8 +34,13 @@ function load({ settings = {}, gameSettings = {}, overview = {}, backups = [] })
           calls.push({ method: "overview", game: { ...game } });
           return { folderConfigured: true, gameRunning: false, ...overview };
         },
-        createBackup: async (game, label) => {
-          calls.push({ method: "createBackup", game: { ...game }, label });
+        createBackup: async (game, label, options) => {
+          calls.push({
+            method: "createBackup",
+            game: { ...game },
+            label,
+            options: { ...options },
+          });
           const backup = {
             id: `backup-${++backupSequence}`,
             createdAt: new Date(2026, 0, backupSequence).toISOString(),
@@ -166,10 +171,11 @@ test("backs up after exit and prunes old snapshots", async () => {
   });
   const result = await provider.hooks["post-exit-backup"](GAME);
   assert.equal(result.action, "backed-up");
-  assert.equal(
-    calls.filter((call) => call.method === "createBackup").length,
-    1,
+  const backupsCreated = calls.filter(
+    (call) => call.method === "createBackup",
   );
+  assert.equal(backupsCreated.length, 1);
+  assert.equal(backupsCreated[0].options.allowWhileRunning, true);
   const deleted = calls.filter((call) => call.method === "deleteBackup");
   assert.equal(deleted.length, 2);
   assert.ok(!deleted.some((call) => call.backupId === "old-1"));

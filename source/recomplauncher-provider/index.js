@@ -4,6 +4,8 @@ const CATALOG_ORIGIN = "https://recomplauncher.com";
 const CATALOG_URL = `${CATALOG_ORIGIN}/pc-catalog-web.json`;
 const INSTALLED_PREFIX = "recomplauncher-";
 const MAX_APPS = 10_000;
+const INSTALLS_KEY = "recomp-installs";
+const MAX_RELEASE_ASSETS = 100;
 const artworkHosts = new Set(["recomplauncher.com", "www.recomplauncher.com"]);
 
 function text(value, maxLength = 500) {
@@ -44,6 +46,159 @@ function installationFields(game) {
       game.installedSizeInBytes >= 0
         ? game.installedSizeInBytes
         : null,
+  };
+}
+
+async function readInstalls() {
+  const value = await hydra.storage.get(INSTALLS_KEY).catch(() => null);
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? value
+    : {};
+}
+
+async function writeInstalls(installs) {
+  await hydra.storage.set(INSTALLS_KEY, installs);
+}
+
+function platformMatches(name) {
+  if (hydra.platform === "win32") return /windows|win32|win64/i.test(name);
+  if (hydra.platform === "darwin") return /macos|mac os|osx|darwin/i.test(name);
+  if (hydra.platform === "linux") return /linux/i.test(name);
+  return false;
+}
+
+function assetScore(asset) {
+  const name = asset.name;
+  let score = 0;
+  if (/\.zip$/i.test(name)) score += 20;
+  if (/x64|x86_64|amd64/i.test(name)) score += hydra.arch === "arm64" ? -5 : 10;
+  if (/arm64|aarch64/i.test(name)) score += hydra.arch === "arm64" ? 10 : -5;
+  if (/flatpak/i.test(name) && hydra.platform === "linux") score -= 15;
+  if (/installer|setup|portable/i.test(name)) score -= 5;
+  return score;
+}
+
+function pickAsset(assets) {
+  const matches = assets.filter(
+    (asset) =>
+      asset &&
+      typeof asset.name === "string" &&
+      typeof asset.browser_download_url === "string" &&
+      platformMatches(asset.name)
+  );
+  if (matches.length === 0) {
+    throw new Error(
+      `recomplauncher/no-${hydra.platform}-${hydra.arch}-release`
+    );
+  }
+  return matches.sort((left, right) => assetScore(right) - assetScore(left))[0];
+}
+
+async function latestRelease(repo) {
+  if (typeof repo !== "string" || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
+    throw new Error("recomplauncher/invalid-repository");
+  }
+  const response = await hydra.http.fetch(
+    `https://api.github.com/repos/${repo}/releases/latest`,
+    {
+      headers: {
+        accept: "application/vnd.github+json",
+        "user-agent": "GNF-Launcher",
+      },
+    }
+  );
+  if (response.status !== 200 || typeof response.body !== "string") {
+    throw new Error(`recomplauncher/release-unavailable-${response.status}`);
+  }
+  let release;
+  try {
+    release = JSON.parse(response.body);
+  } catch {
+    throw new Error("recomplauncher/invalid-release");
+  }
+  if (!Array.isArray(release?.assets)) {
+    throw new Error("recomplauncher/invalid-release");
+  }
+  if (release.assets.length > MAX_RELEASE_ASSETS) {
+    throw new Error("recomplauncher/release-too-large");
+  }
+  return release;
+}
+
+function digestOf(asset) {
+  return typeof asset.digest === "string" &&
+    /^sha256:[a-f0-9]{64}$/i.test(asset.digest)
+    ? asset.digest.slice(7)
+    : undefined;
+}
+
+function chooseExecutable(candidates) {
+  const preferred = candidates
+    .filter(
+      (path) =>
+        !/unins|setup|install|crash|updater|7z|ffmpeg|readme|license/i.test(
+          path
+        )
+    )
+    .sort((left, right) => {
+      const depth = left.split("/").length - right.split("/").length;
+      return depth !== 0 ? depth : left.localeCompare(right);
+    });
+  return preferred[0] ?? candidates[0] ?? null;
+}
+
+async function installFromRelease(context) {
+  const job = context?.job;
+  if (!job || typeof job.jobId !== "string" || typeof job.destination !== "string") {
+    return { kind: "failed", message: "RecompLauncher could not start the install job." };
+  }
+  const app = (await readCatalog()).find((entry) => entry?.id === context.objectId);
+  if (!app?.repo) {
+    return { kind: "failed", message: "This catalogue entry has no supported release repository." };
+  }
+
+  const release = await latestRelease(app.repo);
+  const asset = pickAsset(release.assets);
+  const archivePath = "package.zip";
+  await hydra.provider.jobs.download(job.jobId, {
+    url: asset.browser_download_url,
+    path: archivePath,
+    sha256: digestOf(asset),
+    sizeBytes: asset.size,
+  });
+  const extracted = await hydra.provider.jobs.extract(job.jobId, {
+    archivePath,
+    outputPath: ".",
+  });
+  const executable = chooseExecutable(extracted.executableCandidates);
+  if (!executable) {
+    return { kind: "failed", message: "The downloaded release has no launch executable." };
+  }
+
+  const sep = hydra.platform === "win32" ? "\\" : "/";
+  const absoluteExecutable =
+    job.destination.replace(/[\\/]+$/, "") +
+    sep +
+    executable.split("/").join(sep);
+  const installs = await readInstalls();
+  installs[context.objectId] = {
+    version: text(app.version, 100) ?? release.tag_name ?? null,
+    executablePath: absoluteExecutable,
+    installedAt: new Date().toISOString(),
+  };
+  await writeInstalls(installs);
+
+  return {
+    kind: "installed",
+    manifest: {
+      files: extracted.files
+        .filter((file) => file.path !== archivePath)
+        .map((file) => ({ path: file.path, sizeBytes: file.sizeBytes })),
+      executablePath: absoluteExecutable,
+      installFolder: job.destination,
+      installedSizeInBytes: extracted.totalBytes,
+      version: text(app.version, 100) ?? release.tag_name ?? null,
+    },
   };
 }
 
@@ -99,6 +254,7 @@ async function readCatalog() {
 
 async function catalogueGames(installed, skippedInstalled) {
   const apps = await readCatalog();
+  const installs = await readInstalls().catch(() => ({}));
   const games = [];
   let skipped = skippedInstalled;
   const installedById = new Map(installed.map((game) => [game.objectId, game]));
@@ -126,6 +282,9 @@ async function catalogueGames(installed, skippedInstalled) {
         ? app.tags.filter((tag) => text(tag, 48)).slice(0, 20)
         : [],
       ...installationFields(installedById.get(objectId)),
+      updateAvailable:
+        Boolean(installs[id]) &&
+        text(installs[id].version, 100) !== text(app.version, 100),
     });
   }
   await hydra.provider.reportProgress({
@@ -163,4 +322,6 @@ hydra.registerProvider({
   id: "gg.gamesnotfound.recomplauncher.library",
   enumerate,
   launch,
+  install: installFromRelease,
+  update: installFromRelease,
 });

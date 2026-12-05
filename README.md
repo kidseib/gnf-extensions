@@ -34,8 +34,8 @@ it imports your owned games and detects Butler installs. The signed
 RecompLauncher package imports installed recompilations, and the signed GOG
 package browses the owned catalogue from a saved GOG session and imports it.
 GOG/RecompLauncher provider-owned launches and GOG installation jobs are not in
-these signed versions; the staged sources add detection and launch for the next
-signing run.
+these signed versions; the staged sources add detection, launch and, for
+RecompLauncher, real install and update jobs for the next signing run.
 
 ### Staged provider sources (not published)
 
@@ -44,7 +44,7 @@ for the next signing run; they are **not installable from either index** yet.
 
 | Source                           | Manifest version | Intended additions                                                           |
 | -------------------------------- | ---------------- | ---------------------------------------------------------------------------- |
-| `source/recomplauncher-provider` | 1.0.2            | Public catalogue browse, provider launch, `network:https:recomplauncher.com` |
+| `source/recomplauncher-provider` | 1.0.3            | Public catalogue browse, provider launch/install/update through host-managed GitHub release downloads |
 | `source/gog-provider`            | 0.2.0            | Installed-copy detection, `library:read`, provider launch                    |
 | `source/sync-provider`           | 1.0.0            | SDK 4 GNF Sync save provider: `saves:manage`, `saves:hooks`, per-game settings |
 

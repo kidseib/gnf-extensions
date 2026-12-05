@@ -2,17 +2,24 @@
   "schemaVersion": 1,
   "id": "gg.gamesnotfound.recomplauncher",
   "name": "RecompLauncher",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "sdkVersion": 3,
-  "description": "Browse the public PC recompilation catalogue, import installed games and launch them from GNF.",
+  "description": "Browse the public PC recompilation catalogue, install or update releases from GitHub and launch them from GNF.",
   "author": "GNF Launcher",
   "homepage": "https://github.com/kidseib/gnf-extensions",
   "entry": "index.js",
   "permissions": [
     "library:import:custom",
+    "library:read",
     "provider:launch:custom",
+    "provider:install:custom",
+    "provider:update:custom",
     "integration:recomplauncher",
-    "network:https:recomplauncher.com"
+    "network:https:recomplauncher.com",
+    "network:https:api.github.com",
+    "network:https:github.com",
+    "network:https:release-assets.githubusercontent.com",
+    "network:https:objects.githubusercontent.com"
   ],
   "providers": [
     {
@@ -20,8 +27,17 @@
       "name": "RecompLauncher",
       "shop": "custom",
       "catalogue": true,
-      "actions": ["launch"],
-      "legacyObjectIdPrefix": "recomplauncher-"
+      "actions": [
+        "launch",
+        "install",
+        "update"
+      ],
+      "legacyObjectIdPrefix": "recomplauncher-",
+      "jobs": [
+        "install",
+        "update"
+      ],
+      "supportsPause": true
     }
   ]
 }

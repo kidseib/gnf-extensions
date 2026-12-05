@@ -12,7 +12,7 @@ launcher=$(cd "$2" && pwd)
 output=$(cd "$3" && pwd)
 key_id='gg.gamesnotfound.extensions'
 source_dir="$root/source/$1"
-version=$(node -p 'require(process.argv[1]).version' "$source_dir/manifest.json")
+version=$(node -p 'require(require("path").resolve(process.argv[1])).version' "$source_dir/manifest.json")
 archive="$output/gnf-$1-$version.gnfplugin"
 
 if [[ -e "$archive" ]]; then

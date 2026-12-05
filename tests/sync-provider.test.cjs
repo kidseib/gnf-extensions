@@ -14,7 +14,13 @@ const source = fs.readFileSync(
 
 const GAME = { shop: "custom", objectId: "game-1" };
 
-function load({ settings = {}, gameSettings = {}, overview = {}, backups = [] }) {
+function load({
+  settings = {},
+  gameSettings = {},
+  overview = {},
+  backups = [],
+  createBackupError = null,
+}) {
   let provider;
   const calls = [];
   const storedBackups = [...backups];
@@ -41,6 +47,7 @@ function load({ settings = {}, gameSettings = {}, overview = {}, backups = [] })
             label,
             options: { ...options },
           });
+          if (createBackupError) throw createBackupError;
           const backup = {
             id: `backup-${++backupSequence}`,
             createdAt: new Date(2026, 0, backupSequence).toISOString(),
@@ -156,6 +163,19 @@ test("backs up local saves before pulling a newer snapshot", async () => {
   assert.ok(methods.indexOf("createBackup") < methods.indexOf("restoreBackup"));
   const safety = calls.find((call) => call.method === "createBackup");
   assert.equal(safety.options.safety, true);
+  const restore = calls.find((call) => call.method === "restoreBackup");
+  assert.equal(restore.backupId, "remote-1");
+});
+
+test("pulls onto a machine that has no local saves yet", async () => {
+  const { provider, calls } = load({
+    settings: { enabled: true, pullBeforeLaunch: true, conflictPolicy: "pull" },
+    gameSettings: { enabled: true },
+    overview: { newerBackup: { id: "remote-1" } },
+    createBackupError: new Error("save-sync/no-saves"),
+  });
+  const result = await provider.hooks["pre-launch-pull"](GAME);
+  assert.equal(result.action, "pulled");
   const restore = calls.find((call) => call.method === "restoreBackup");
   assert.equal(restore.backupId, "remote-1");
 });

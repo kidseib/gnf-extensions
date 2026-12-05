@@ -8,12 +8,16 @@
   "author": "GNF Launcher",
   "homepage": "https://github.com/kidseib/gnf-extensions",
   "entry": "index.js",
-  "permissions": ["saves:manage", "saves:hooks", "ui:settings-panel"],
+  "permissions": [
+    "saves:manage",
+    "saves:hooks",
+    "ui:settings-panel"
+  ],
   "settings": [
     {
       "key": "enabled",
       "label": "Enable GNF Sync",
-      "description": "GNF Sync stays off after installation until you turn it on here.",
+      "description": "New installs start off. A game already opted into the old save sync keeps that choice when GNF Sync takes over.",
       "type": "boolean",
       "default": false
     },
@@ -37,9 +41,18 @@
       "type": "select",
       "default": "ask",
       "options": [
-        { "value": "ask", "label": "Keep local and show the conflict" },
-        { "value": "pull", "label": "Pull the newer remote snapshot" },
-        { "value": "keep-local", "label": "Keep local and back it up first" }
+        {
+          "value": "ask",
+          "label": "Keep local and show the conflict"
+        },
+        {
+          "value": "pull",
+          "label": "Pull the newer remote snapshot"
+        },
+        {
+          "value": "keep-local",
+          "label": "Keep local and back it up first"
+        }
       ]
     },
     {
@@ -48,10 +61,22 @@
       "type": "select",
       "default": "20",
       "options": [
-        { "value": "10", "label": "10" },
-        { "value": "20", "label": "20" },
-        { "value": "50", "label": "50" },
-        { "value": "100", "label": "100" }
+        {
+          "value": "10",
+          "label": "10"
+        },
+        {
+          "value": "20",
+          "label": "20"
+        },
+        {
+          "value": "50",
+          "label": "50"
+        },
+        {
+          "value": "100",
+          "label": "100"
+        }
       ]
     }
   ],
@@ -59,7 +84,10 @@
     "id": "gg.gamesnotfound.sync.provider",
     "name": "GNF Sync",
     "backend": "folder",
-    "hooks": ["pre-launch-pull", "post-exit-backup"],
+    "hooks": [
+      "pre-launch-pull",
+      "post-exit-backup"
+    ],
     "perGameSettings": [
       {
         "key": "enabled",
@@ -81,9 +109,18 @@
         "type": "select",
         "default": "ask",
         "options": [
-          { "value": "ask", "label": "Keep local and show the conflict" },
-          { "value": "pull", "label": "Pull the newer remote snapshot" },
-          { "value": "keep-local", "label": "Keep local and back it up first" }
+          {
+            "value": "ask",
+            "label": "Keep local and show the conflict"
+          },
+          {
+            "value": "pull",
+            "label": "Pull the newer remote snapshot"
+          },
+          {
+            "value": "keep-local",
+            "label": "Keep local and back it up first"
+          }
         ]
       }
     ]

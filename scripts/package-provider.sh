@@ -11,7 +11,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 launcher=$(cd "$2" && pwd)
 mkdir -p "$3"
 output=$(cd "$3" && pwd)
-key_id="${4:-gg.gamesnotfound.extensions}"
+key_id="${4:-gg.gamesnotfound.extensions.2026}"
 key_file="$root/keys/$key_id.pem"
 if [[ ! -f "$key_file" ]]; then
   echo "No trusted public key at $key_file. Register the public key before signing." >&2

@@ -43,28 +43,6 @@
       "sha256": "461c13f1aa7c0efa5d8d40375617fc7e8eac82b9dedb08660fbf58867136f3f0",
       "publisherKeyId": "gg.gamesnotfound.extensions.2026",
       "changelog": "Official signed RecompLauncher 1.0.3. Adds catalogue browsing, provider launch, and verified install/update jobs."
-    },
-    {
-      "id": "gg.gamesnotfound.gog",
-      "name": "GOG",
-      "version": "0.2.0",
-      "sdkVersion": 3,
-      "description": "Browse your owned GOG games, detect installed copies and launch them from GNF.",
-      "author": "GNF Launcher",
-      "homepage": "https://github.com/kidseib/gnf-extensions",
-      "permissions": [
-        "credentials:own",
-        "library:import:custom",
-        "library:read",
-        "provider:launch:custom",
-        "network:https:galaxy-library.gog.com",
-        "network:https:api.gog.com"
-      ],
-      "minHydraVersion": "1.0.0-beta.7",
-      "downloadUrl": "https://raw.githubusercontent.com/kidseib/gnf-extensions/main/staging-beta7/gnf-gog-provider-0.2.0.gnfplugin",
-      "sha256": "efc750f62d4d23fc9c88adc4ed9cc5b46ac05ea0839e466a9587f28920d013eb",
-      "publisherKeyId": "gg.gamesnotfound.extensions.2026",
-      "changelog": "Official signed GOG 0.2.0. Detects installed copies and exposes a provider launch action."
     }
   ]
 }

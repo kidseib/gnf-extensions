@@ -14,13 +14,19 @@ https://raw.githubusercontent.com/kidseib/gnf-extensions/main/index.json
 
 ## Beta.7 staged catalogue (not published)
 
-The three provider packages signed by the official
+The provider packages signed by the official
 `gg.gamesnotfound.extensions.2026` key are staged here for review:
 
 - [`index-beta.7.json`](index-beta.7.json) — package metadata, signatures and
-  hashes for GNF Sync 1.0.0, RecompLauncher 1.0.3 and GOG 0.2.0.
+  hashes for the **two installable updates**: GNF Sync 1.0.0 and
+  RecompLauncher 1.0.3.
 - [`staging-beta7/`](staging-beta7) — the immutable signed `.gnfplugin` files
   and their verification records.
+
+**GOG 0.2.0 is archived but intentionally not indexed.** The Beta.7 launcher
+seeds bundled GOG 0.3.0, so offering 0.2.0 as an update would be rejected as a
+downgrade. Its signed archive stays in `staging-beta7/` for provenance and
+signature verification; do not publish it as a marketplace update.
 
 **This index is deliberately not the default.** `index.json` is unchanged, so
 testers on the current release cannot accidentally receive SDK 4 or provider
@@ -29,11 +35,11 @@ approved, review the entries, promote the packages into `plugins/`, update the
 default index, and keep the old entries available for rollback. Do not replace
 or rewrite an already-published package.
 
-| Package                                            | Version | SDK | SHA-256                                                            | Publisher key                      |
-| -------------------------------------------------- | ------- | --- | ------------------------------------------------------------------ | ---------------------------------- |
-| `gg.gamesnotfound.sync` — GNF Sync                 | 1.0.0   | 4   | `2d05eb3ba6414e0181f6d97512eb7126ad738790c6606c8a238ffd0e76643880` | `gg.gamesnotfound.extensions.2026` |
-| `gg.gamesnotfound.recomplauncher` — RecompLauncher | 1.0.3   | 3   | `461c13f1aa7c0efa5d8d40375617fc7e8eac82b9dedb08660fbf58867136f3f0` | `gg.gamesnotfound.extensions.2026` |
-| `gg.gamesnotfound.gog` — GOG                       | 0.2.0   | 3   | `efc750f62d4d23fc9c88adc4ed9cc5b46ac05ea0839e466a9587f28920d013eb` | `gg.gamesnotfound.extensions.2026` |
+| Package                                              | Version | SDK | SHA-256                                                            | Publisher key                      |
+| ---------------------------------------------------- | ------- | --- | ------------------------------------------------------------------ | ---------------------------------- |
+| `gg.gamesnotfound.sync` — GNF Sync                   | 1.0.0   | 4   | `2d05eb3ba6414e0181f6d97512eb7126ad738790c6606c8a238ffd0e76643880` | `gg.gamesnotfound.extensions.2026` |
+| `gg.gamesnotfound.recomplauncher` — RecompLauncher   | 1.0.3   | 3   | `461c13f1aa7c0efa5d8d40375617fc7e8eac82b9dedb08660fbf58867136f3f0` | `gg.gamesnotfound.extensions.2026` |
+| `gg.gamesnotfound.gog` — GOG (archived, not indexed) | 0.2.0   | 3   | `efc750f62d4d23fc9c88adc4ed9cc5b46ac05ea0839e466a9587f28920d013eb` | `gg.gamesnotfound.extensions.2026` |
 
 Every staged archive was verified against its source manifest and signature.
 The `.verification.txt` files in `staging-beta7/` are the review records.
@@ -48,8 +54,9 @@ The `.verification.txt` files in `staging-beta7/` are the review records.
 - **RecompLauncher 1.0.3** adds public catalogue browsing, provider launch, and
   host-managed install/update jobs with declared size and SHA-256 checks.
 - **GOG 0.2.0** adds installed-copy detection, `library:read` and a provider
-  launch action. Interactive GOG sign-in, refresh, native download/install and
-  real-account enumeration remain future work.
+  launch action. It is superseded by the bundled 0.3.0 and is retained only as
+  a signed archive, not offered as an update. Interactive GOG sign-in, refresh,
+  native download/install and real-account enumeration remain future work.
 
 ## Current default packages
 
@@ -65,8 +72,9 @@ need a manual repository URL.
 The signed itch.io package imports owned games, detects Butler installs and
 exposes install/launch actions. The signed RecompLauncher package imports
 installed recompilations. The signed GOG 0.1.0 package browses the owned
-catalogue from a saved GOG session and imports it; its provider-owned launch and
-installation jobs are in the staged 0.2.0 package.
+catalogue from a saved GOG session and imports it; the Beta.7 launcher's bundled
+0.3.0 provider adds installed-copy detection and a launch action. The signed
+0.2.0 package is an archived predecessor, not a marketplace update.
 
 ## Publisher keys and signing
 

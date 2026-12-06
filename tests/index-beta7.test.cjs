@@ -58,3 +58,20 @@ test("the sync provider is the only SDK 4 staged package", () => {
       sdk4[0].permissions.includes("saves:hooks"),
   );
 });
+
+test("the superseded GOG package remains archived but is not indexed", () => {
+  assert.equal(
+    index.plugins.some((plugin) => plugin.id === "gg.gamesnotfound.gog"),
+    false,
+  );
+  const archive = path.join(
+    __dirname,
+    "..",
+    "staging-beta7",
+    "gnf-gog-provider-0.2.0.gnfplugin",
+  );
+  assert.equal(
+    sha256(archive),
+    "efc750f62d4d23fc9c88adc4ed9cc5b46ac05ea0839e466a9587f28920d013eb",
+  );
+});

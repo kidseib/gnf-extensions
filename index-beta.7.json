@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "name": "GNF Extensions (1.0.0-beta.7 staging)",
+  "plugins": [
+    {
+      "id": "gg.gamesnotfound.sync",
+      "name": "GNF Sync",
+      "version": "1.0.0",
+      "sdkVersion": 4,
+      "description": "Account-optional save snapshots in a folder you already sync. Pulls before launch, backs up after exit and never replaces a save without a safety snapshot.",
+      "author": "GNF Launcher",
+      "homepage": "https://github.com/kidseib/gnf-extensions",
+      "permissions": ["saves:manage", "saves:hooks", "ui:settings-panel"],
+      "minHydraVersion": "1.0.0-beta.7",
+      "downloadUrl": "https://raw.githubusercontent.com/kidseib/gnf-extensions/main/staging-beta7/gnf-sync-provider-1.0.0.gnfplugin",
+      "sha256": "2d05eb3ba6414e0181f6d97512eb7126ad738790c6606c8a238ffd0e76643880",
+      "publisherKeyId": "gg.gamesnotfound.extensions.2026",
+      "changelog": "Official signed GNF Sync 1.0.0. Install does not enable synchronization; per-game opt-in stays authoritative."
+    },
+    {
+      "id": "gg.gamesnotfound.recomplauncher",
+      "name": "RecompLauncher",
+      "version": "1.0.3",
+      "sdkVersion": 3,
+      "description": "Browse the public PC recompilation catalogue, install or update releases from GitHub and launch them from GNF.",
+      "author": "GNF Launcher",
+      "homepage": "https://github.com/kidseib/gnf-extensions",
+      "permissions": [
+        "library:import:custom",
+        "library:read",
+        "provider:launch:custom",
+        "provider:install:custom",
+        "provider:update:custom",
+        "integration:recomplauncher",
+        "network:https:recomplauncher.com",
+        "network:https:api.github.com",
+        "network:https:github.com",
+        "network:https:release-assets.githubusercontent.com",
+        "network:https:objects.githubusercontent.com"
+      ],
+      "minHydraVersion": "1.0.0-beta.7",
+      "downloadUrl": "https://raw.githubusercontent.com/kidseib/gnf-extensions/main/staging-beta7/gnf-recomplauncher-provider-1.0.3.gnfplugin",
+      "sha256": "461c13f1aa7c0efa5d8d40375617fc7e8eac82b9dedb08660fbf58867136f3f0",
+      "publisherKeyId": "gg.gamesnotfound.extensions.2026",
+      "changelog": "Official signed RecompLauncher 1.0.3. Adds catalogue browsing, provider launch, and verified install/update jobs."
+    },
+    {
+      "id": "gg.gamesnotfound.gog",
+      "name": "GOG",
+      "version": "0.2.0",
+      "sdkVersion": 3,
+      "description": "Browse your owned GOG games, detect installed copies and launch them from GNF.",
+      "author": "GNF Launcher",
+      "homepage": "https://github.com/kidseib/gnf-extensions",
+      "permissions": [
+        "credentials:own",
+        "library:import:custom",
+        "library:read",
+        "provider:launch:custom",
+        "network:https:galaxy-library.gog.com",
+        "network:https:api.gog.com"
+      ],
+      "minHydraVersion": "1.0.0-beta.7",
+      "downloadUrl": "https://raw.githubusercontent.com/kidseib/gnf-extensions/main/staging-beta7/gnf-gog-provider-0.2.0.gnfplugin",
+      "sha256": "efc750f62d4d23fc9c88adc4ed9cc5b46ac05ea0839e466a9587f28920d013eb",
+      "publisherKeyId": "gg.gamesnotfound.extensions.2026",
+      "changelog": "Official signed GOG 0.2.0. Detects installed copies and exposes a provider launch action."
+    }
+  ]
+}

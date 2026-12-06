@@ -1,0 +1,12 @@
+PACKAGE gnf-gog-provider-0.2.0.gnfplugin
+BYTES 3261
+ID gg.gamesnotfound.gog
+VERSION 0.2.0
+KEY_ID gg.gamesnotfound.extensions.2026
+KEY_FINGERPRINT c956bd04702b70dbcc5b46f028b26ab2c22563c5e1d969085b6c4f7c251c202c
+PAYLOAD_BYTES 7304
+SHA256 efc750f62d4d23fc9c88adc4ed9cc5b46ac05ea0839e466a9587f28920d013eb
+FILES index.js,manifest.json,signature.json
+SIGNATURE_OK yes
+PAYLOAD_MATCH source
+PRIVATE_MATERIAL none

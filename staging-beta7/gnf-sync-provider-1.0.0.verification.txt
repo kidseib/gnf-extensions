@@ -1,0 +1,14 @@
+PACKAGE gnf-sync-provider-1.0.0.gnfplugin
+BYTES 3562
+PROVIDER sync-provider
+ID gg.gamesnotfound.sync
+VERSION 1.0.0
+APPROVED_ID gg.gamesnotfound.sync
+KEY_ID gg.gamesnotfound.extensions.2026
+KEY_FINGERPRINT c956bd04702b70dbcc5b46f028b26ab2c22563c5e1d969085b6c4f7c251c202c
+PAYLOAD_BYTES 10015
+SHA256 2d05eb3ba6414e0181f6d97512eb7126ad738790c6606c8a238ffd0e76643880
+FILES index.js,manifest.json,signature.json
+SIGNATURE_OK yes
+PAYLOAD_MATCH source
+PRIVATE_MATERIAL none

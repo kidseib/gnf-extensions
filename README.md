@@ -1,81 +1,120 @@
 # GNF Extensions
 
-The preconfigured plugin repository for **GNF Launcher** (GamesNotFound).
+The signed plugin repository for **GNF Launcher** (GamesNotFound).
 
-GNF Launcher adds this repository on first start. Open **Settings → Plugins**
-to install, configure, update, disable, roll back or remove a package. Plugins
-are installed at runtime; the launcher is never rebuilt.
+GNF Launcher adds the default repository on first start. Open **Settings →
+Extensions** to install, configure, update, disable, roll back or remove a
+package. Plugins are installed at runtime; the launcher is never rebuilt.
 
-Index URL:
+Default index URL:
 
 ```text
 https://raw.githubusercontent.com/kidseib/gnf-extensions/main/index.json
 ```
 
-## Packages
+## Beta.7 staged catalogue (not published)
 
-The stable `index.json` keeps the beta.1-safe example. Signed provider packages
-for GNF Launcher `1.0.0-beta.2` and later are listed in
-[`index-beta.2.json`](index-beta.2.json); add it under
-**Settings → Plugins → Trusted repositories** on the current beta line.
+The three provider packages signed by the official
+`gg.gamesnotfound.extensions.2026` key are staged here for review:
 
-### Published packages
+- [`index-beta.7.json`](index-beta.7.json) — package metadata, signatures and
+  hashes for GNF Sync 1.0.0, RecompLauncher 1.0.3 and GOG 0.2.0.
+- [`staging-beta7/`](staging-beta7) — the immutable signed `.gnfplugin` files
+  and their verification records.
 
-| Package                                                  | Version | SDK | Permissions                                                                                                                         | Minimum launcher |
-| -------------------------------------------------------- | ------- | --- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `gg.gamesnotfound.example-catalogue` — Example catalogue | 1.0.0   | 2   | `library:import:custom`, `ui:settings-panel`                                                                                        | 1.0.0-beta.1     |
-| `org.hydra.itch` — itch.io library                       | 1.0.1   | 2   | `library:import:itch`, `provider:launch:itch`, `provider:install:itch`, `background:refresh`, `credentials:own`, `integration:itch` | 1.0.0-beta.2     |
-| `gg.gamesnotfound.recomplauncher` — RecompLauncher       | 1.0.1   | 2   | `library:import:custom`, `integration:recomplauncher`                                                                               | 1.0.0-beta.2     |
-| `gg.gamesnotfound.gog` — GOG                             | 0.1.0   | 3   | `credentials:own`, `library:import:custom`, `network:https:galaxy-library.gog.com`, `network:https:api.gog.com`                     | 1.0.0-beta.2     |
+**This index is deliberately not the default.** `index.json` is unchanged, so
+testers on the current release cannot accidentally receive SDK 4 or provider
+packages that require the Beta.7 launcher. After the Beta.7 launcher is
+approved, review the entries, promote the packages into `plugins/`, update the
+default index, and keep the old entries available for rollback. Do not replace
+or rewrite an already-published package.
 
-The signed example imports one demo game into a custom catalogue. The signed
-itch.io package is the only published provider with install and launch actions;
-it imports your owned games and detects Butler installs. The signed
-RecompLauncher package imports installed recompilations, and the signed GOG
-package browses the owned catalogue from a saved GOG session and imports it.
-GOG/RecompLauncher provider-owned launches and GOG installation jobs are not in
-these signed versions; the staged sources add detection, launch and, for
-RecompLauncher, real install and update jobs for the next signing run.
+| Package                                            | Version | SDK | SHA-256                                                            | Publisher key                      |
+| -------------------------------------------------- | ------- | --- | ------------------------------------------------------------------ | ---------------------------------- |
+| `gg.gamesnotfound.sync` — GNF Sync                 | 1.0.0   | 4   | `2d05eb3ba6414e0181f6d97512eb7126ad738790c6606c8a238ffd0e76643880` | `gg.gamesnotfound.extensions.2026` |
+| `gg.gamesnotfound.recomplauncher` — RecompLauncher | 1.0.3   | 3   | `461c13f1aa7c0efa5d8d40375617fc7e8eac82b9dedb08660fbf58867136f3f0` | `gg.gamesnotfound.extensions.2026` |
+| `gg.gamesnotfound.gog` — GOG                       | 0.2.0   | 3   | `efc750f62d4d23fc9c88adc4ed9cc5b46ac05ea0839e466a9587f28920d013eb` | `gg.gamesnotfound.extensions.2026` |
 
-### Staged provider sources (not published)
+Every staged archive was verified against its source manifest and signature.
+The `.verification.txt` files in `staging-beta7/` are the review records.
 
-These manifests and sources are newer than the signed packages. They are kept
-for the next signing run; they are **not installable from either index** yet.
+### What each staged package does
 
-| Source                           | Manifest version | Intended additions                                                                                    |
-| -------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |
-| `source/recomplauncher-provider` | 1.0.3            | Public catalogue browse, provider launch/install/update through host-managed GitHub release downloads |
-| `source/gog-provider`            | 0.2.0            | Installed-copy detection, `library:read`, provider launch                                             |
-| `source/sync-provider`           | 1.0.0            | SDK 4 GNF Sync save provider: `saves:manage`, `saves:hooks`, per-game settings                        |
+- **GNF Sync 1.0.0** is an SDK 4 save provider. Installing it does **not**
+  enable synchronization. It exposes folder-backed snapshots, per-game opt-in,
+  a pre-launch pull and a post-exit backup. A game already using the legacy
+  manager keeps its choice; a disabled or removed provider does not silently
+  resume Hydra Cloud.
+- **RecompLauncher 1.0.3** adds public catalogue browsing, provider launch, and
+  host-managed install/update jobs with declared size and SHA-256 checks.
+- **GOG 0.2.0** adds installed-copy detection, `library:read` and a provider
+  launch action. Interactive GOG sign-in, refresh, native download/install and
+  real-account enumeration remain future work.
 
-Publishing a staged source requires the publisher private key, a fresh
-`.gnfplugin` archive, signature and matching `sha256`/version in the beta.2
-index. Do not point an index at an unsigned or mismatched package.
+## Current default packages
 
-The launcher repository owns the manual, artifact-only signing workflow
-`.github/workflows/package-provider.yml`. It takes a `publisher_key_id`, reads
-`GNF_PLUGIN_PRIVATE_KEY` from repository secrets, verifies it against
-`keys/<publisher-key-id>.pem`, writes it to an ephemeral `0600` file, and removes
-it when the job ends. It fails closed when the secret or public key is missing;
-no unsigned package is presented as a release. It never publishes an index or a
-release.
+The default index ships the current signed providers; a fresh profile does not
+need a manual repository URL.
+
+| Package                                            | Version | SDK | Permissions                                                                                                                         | Minimum launcher |
+| -------------------------------------------------- | ------- | --- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `org.hydra.itch` — itch.io library                 | 1.0.1   | 2   | `library:import:itch`, `provider:launch:itch`, `provider:install:itch`, `background:refresh`, `credentials:own`, `integration:itch` | 1.0.0-beta.2     |
+| `gg.gamesnotfound.recomplauncher` — RecompLauncher | 1.0.1   | 2   | `library:import:custom`, `integration:recomplauncher`                                                                               | 1.0.0-beta.2     |
+| `gg.gamesnotfound.gog` — GOG                       | 0.1.0   | 3   | `credentials:own`, `library:import:custom`, `network:https:galaxy-library.gog.com`, `network:https:api.gog.com`                     | 1.0.0-beta.2     |
+
+The signed itch.io package imports owned games, detects Butler installs and
+exposes install/launch actions. The signed RecompLauncher package imports
+installed recompilations. The signed GOG 0.1.0 package browses the owned
+catalogue from a saved GOG session and imports it; its provider-owned launch and
+installation jobs are in the staged 0.2.0 package.
+
+## Publisher keys and signing
 
 Beta.7 introduces an official publisher key ring. The original
-`gg.gamesnotfound.extensions` key remains as a legacy verification key. The new
-active key is registered here as `keys/gg.gamesnotfound.extensions.2026.pem`
-and in the launcher's embedded ring. Owner setup instructions are in the
-launcher repository at `docs/development/BETA7_PUBLISHER_SIGNING.md`. New
-packages must set `publisherKeyId` in their index entries.
+`gg.gamesnotfound.extensions` key remains available as a `legacy` verification
+key, so existing signed packages and approved rollbacks keep working. New
+packages use the active rotation key:
 
-`source/sync-provider` targets launchers with plugin SDK 4 (Beta.7) and must
-not be published before that launcher ships. It is not part of the beta.2
-index, and installing it does not enable synchronization; the user opts in
-from the plugin settings panel.
+- Key id: `gg.gamesnotfound.extensions.2026`
+- Public PEM: [`keys/gg.gamesnotfound.extensions.2026.pem`](keys/gg.gamesnotfound.extensions.2026.pem)
+- SPKI SHA-256: `c956bd04702b70dbcc5b46f028b26ab2c22563c5e1d969085b6c4f7c251c202c`
 
-Every published archive's SHA-256 above is recorded in its index entry and was
-checked against the file. Published packages use the original publisher key in
-`keys/gg.gamesnotfound.extensions.pem` with key id
-`gg.gamesnotfound.extensions`; new packages use the rotation key in
-`keys/gg.gamesnotfound.extensions.2026.pem`. The itch.io package still carries
-the old `hydra-more-integrations` homepage inside its immutable signed manifest,
-which redirects to `gnf-launcher`.
+The private key is never stored in this repository. The launcher owns the
+artifact-only workflow `.github/workflows/package-provider.yml`; it reads
+`GNF_PLUGIN_PRIVATE_KEY` from the branch-restricted `publisher-signing`
+environment, verifies it against the registered public key, signs, checks the
+artifact and uploads only the signed package and `.sha256`. It never publishes
+an index or a release. New index entries **must** set `publisherKeyId`;
+unsigned packages and repositories are rejected by the launcher.
+
+The active key must be present in the launcher's embedded ring before any
+package signed by it is published. The old key must not be removed. Never reuse
+a key id for a new key.
+
+## Verification
+
+From the launcher repository, verify a staged artifact against its source and
+the public key:
+
+```bash
+node scripts/verify-provider-artifact.mjs \
+  ../gnf-extensions/staging-beta7/gnf-sync-provider-1.0.0.gnfplugin \
+  ../gnf-extensions/source/sync-provider \
+  ../gnf-extensions/keys/gg.gamesnotfound.extensions.2026.pem \
+  gg.gamesnotfound.extensions.2026 sync-provider
+```
+
+Expected line: `SIGNATURE_OK yes`. The command also requires the archive to
+match the staged source and its `.sha256` file. Run the extension tests with:
+
+```bash
+node --test gnf-extensions/tests/*.test.cjs
+```
+
+## Repository scope
+
+This repository contains sources, public keys, indexes and signed package
+assets. It does not contain launcher source, private keys or credentials.
+GNF Launcher is a fork of [Hydra](https://github.com/hydralauncher/hydra) under
+the MIT licence; the launcher retains upstream attribution and the original
+Hydra contracts.

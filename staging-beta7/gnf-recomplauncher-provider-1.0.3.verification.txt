@@ -1,0 +1,12 @@
+PACKAGE gnf-recomplauncher-provider-1.0.3.gnfplugin
+BYTES 4014
+ID gg.gamesnotfound.recomplauncher
+VERSION 1.0.3
+KEY_ID gg.gamesnotfound.extensions.2026
+KEY_FINGERPRINT c956bd04702b70dbcc5b46f028b26ab2c22563c5e1d969085b6c4f7c251c202c
+PAYLOAD_BYTES 11134
+SHA256 461c13f1aa7c0efa5d8d40375617fc7e8eac82b9dedb08660fbf58867136f3f0
+FILES index.js,manifest.json,signature.json
+SIGNATURE_OK yes
+PAYLOAD_MATCH source
+PRIVATE_MATERIAL none

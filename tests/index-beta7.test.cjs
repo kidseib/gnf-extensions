@@ -11,20 +11,16 @@ const index = require("../index-beta.7.json");
 const sha256 = (file) =>
   crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 
-test("the staged Beta.7 versions are not active in the default index", () => {
+test("GNF Sync is active in the default index from the signed archive", () => {
   const defaultIndex = require("../index.json");
-  const active = new Map(
-    defaultIndex.plugins.map((plugin) => [plugin.id, plugin.version]),
+  const active = defaultIndex.plugins.find(
+    (plugin) => plugin.id === "gg.gamesnotfound.sync",
   );
-  for (const plugin of index.plugins) {
-    if (active.has(plugin.id)) {
-      assert.notEqual(
-        active.get(plugin.id),
-        plugin.version,
-        `${plugin.id} is already active in index.json`,
-      );
-    }
-  }
+  assert.ok(active, "GNF Sync is missing from index.json");
+  assert.equal(active.version, "1.0.0");
+  assert.equal(active.sdkVersion, 4);
+  assert.equal(active.publisherKeyId, "gg.gamesnotfound.extensions.2026");
+  assert.equal(sha256(path.join(__dirname, "..", "plugins", path.basename(active.downloadUrl))), active.sha256);
 });
 
 test("every staged entry has the official key, a unique id and a matching hash", () => {

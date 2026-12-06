@@ -1,0 +1,27 @@
+========================
+GNF EXTENSIONS
+========================
+id = gg.gamesnotfound.sync
+publisher = gamesnotfound
+name = GNF Sync
+
+type = flatpak
+homepage = https://github.com/kidseib/gnf-extensions
+source = https://raw.githubusercontent.com/kidseib/gnf-extensions/main
+license = MIT
+
+[release]
+file = gnf-sync-provider-1.0.0.gnfplugin
+sha256 = 2d05eb3ba6414e0181f6d97512eb7126ad738790c6606c8a238ffd0e76643880
+channel = main
+created = 2026-12-06
+
+[bundle]
+sdkVersion = 4
+minHydraVersion = 1.0.0-beta.7
+permissions = saves:manage, saves:hooks, ui:settings-panel
+
+[description]
+Account-optional save snapshots in a folder you already sync with Syncthing,
+a cloud client, a NAS or a shared drive. Pulls before launch, backs up after
+exit and never replaces a save without a safety snapshot.

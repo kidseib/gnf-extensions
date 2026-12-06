@@ -31,7 +31,10 @@
       "description": "Imports installed recompilations from the RecompLauncher data folder into your GNF library.",
       "author": "GNF Launcher",
       "homepage": "https://github.com/kidseib/gnf-extensions",
-      "permissions": ["library:import:custom", "integration:recomplauncher"],
+      "permissions": [
+        "library:import:custom",
+        "integration:recomplauncher"
+      ],
       "minHydraVersion": "1.0.0-beta.2",
       "downloadUrl": "https://raw.githubusercontent.com/kidseib/gnf-extensions/main/plugins/gnf-recomplauncher-provider-1.0.1.gnfplugin",
       "sha256": "1b8a6100482cce6aa0028432672aea2e7368e2c13c2fd0e45492c07e57526b69",
@@ -55,6 +58,25 @@
       "downloadUrl": "https://raw.githubusercontent.com/kidseib/gnf-extensions/main/plugins/gnf-gog-provider-0.1.0.gnfplugin",
       "sha256": "de9b0b6546182974b5621a704f75cf8fc8c27ee426d288e9e5c8a9ca08d6a060",
       "changelog": "First GOG provider package (SDK 3). Browses your owned GOG catalogue from a saved GOG session and imports it. Installation jobs are not part of this package."
+    },
+    {
+      "id": "gg.gamesnotfound.sync",
+      "name": "GNF Sync",
+      "version": "1.0.0",
+      "sdkVersion": 4,
+      "description": "Account-optional save snapshots in a folder you already sync. Pulls before launch, backs up after exit and never replaces a save without a safety snapshot.",
+      "author": "GNF Launcher",
+      "homepage": "https://github.com/kidseib/gnf-extensions",
+      "permissions": [
+        "saves:manage",
+        "saves:hooks",
+        "ui:settings-panel"
+      ],
+      "minHydraVersion": "1.0.0-beta.7",
+      "downloadUrl": "https://raw.githubusercontent.com/kidseib/gnf-extensions/main/plugins/gnf-sync-provider-1.0.0.gnfplugin",
+      "sha256": "2d05eb3ba6414e0181f6d97512eb7126ad738790c6606c8a238ffd0e76643880",
+      "publisherKeyId": "gg.gamesnotfound.extensions.2026",
+      "changelog": "Official signed GNF Sync 1.0.0 save provider. Install does not enable synchronization; each game still has to opt in, and Hydra Cloud stays available."
     }
   ]
 }
